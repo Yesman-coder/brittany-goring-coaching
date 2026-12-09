@@ -79,6 +79,10 @@
   }
 }
 
+html:has(.service-dialog[open]) {
+  overflow: hidden;
+}
+
 /* Respect users who prefer reduced motion */
 @media (prefers-reduced-motion: reduce) {
   html {

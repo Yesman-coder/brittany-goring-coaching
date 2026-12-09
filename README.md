@@ -34,6 +34,7 @@ A single scrolling page with these sections:
 - **Coaching** — the five service areas: Career counseling, Peer support, Life coaching,
   Juvenile & adult coaching, and Healthy mental-health environments
 - **Packages** — a free consultation plus two paid tiers (prices are placeholders you set)
+- **Consulting & training** — Business Consulting and CPR Training each open a service-specific inquiry dialog.
 - **Team** — a photo gallery of Brittany and her team
 - **Book** — a free-consultation booking calendar (Calendly)
 - **Contact** — a message form plus phone/email/location
@@ -169,6 +170,23 @@ The contact form works two ways:
   with the message pre-filled to Brittany's address. No setup needed.
 
 ---
+
+### Professional service inquiries
+
+Edit the two services and their inquiry prompts in `src/config/professional-services.ts`.
+Both dialogs submit to the existing `NEXT_PUBLIC_FORMSPREE_ENDPOINT`. Set the form’s
+notification recipient to Brittany’s verified inbox in Formspree. Set the public
+endpoint in the host’s production environment and rebuild the site. The email field
+sets Reply-To, and the subject identifies the selected service.
+
+With no endpoint configured, the dialogs show Brittany’s contact email. For a
+provider error, the form keeps the visitor’s entries available for retry.
+
+Run `npx playwright install chromium` once, then `npm test` for the desktop and
+phone inquiry checks. To use an installed Chromium browser instead, set
+`TEST_BROWSER_PATH` to its executable. Tests start a local server on port 3186
+and intercept submissions. A production delivery check requires receipt in the
+configured inbox.
 
 ## Push to GitHub
 
