@@ -18,7 +18,7 @@ module.exports = defineConfig({
     command: "npm run dev -- --hostname 127.0.0.1 --port 3186",
     url: baseURL,
     reuseExistingServer: false,
-    env: { NEXT_PUBLIC_FORMSPREE_ENDPOINT: "/__test_inquiry" },
+    env: { NEXT_PUBLIC_FORMSPREE_ENDPOINT: "https://example.invalid/test", RESEND_API_KEY: "", RESEND_FROM_EMAIL: "", SERVICE_INQUIRY_TO: "" },
     timeout: 120000,
   },
 });

@@ -174,13 +174,26 @@ The contact form works two ways:
 ### Professional service inquiries
 
 Edit the two services and their inquiry prompts in `src/config/professional-services.ts`.
-Both dialogs submit to the existing `NEXT_PUBLIC_FORMSPREE_ENDPOINT`. Set the form’s
-notification recipient to Brittany’s verified inbox in Formspree. Set the public
-endpoint in the host’s production environment and rebuild the site. The email field
-sets Reply-To, and the subject identifies the selected service.
+Both dialogs collect contact details, organization, timing and the visitor’s request.
+Consulting adds business stage. CPR adds estimated attendance and training location.
+The email subject identifies the service and prospect. Brittany can reply directly
+to the visitor using her email app.
 
-With no endpoint configured, the dialogs show Brittany’s contact email. For a
-provider error, the form keeps the visitor’s entries available for retry.
+For direct delivery, set these server-side environment variables in the production
+host and redeploy. Use the same names in an ignored `.env.local` for local delivery.
+
+| Variable | Value |
+| --- | --- |
+| `RESEND_API_KEY` | A sending API key for the verified domain |
+| `RESEND_FROM_EMAIL` | Sender address on that domain |
+| `SERVICE_INQUIRY_TO` | Brittany’s confirmed destination inbox |
+
+The server validates the intake, formats a plain-text client summary, and uses the
+visitor’s address for Reply-To. With all three Resend settings empty, an existing
+Formspree endpoint can deliver the same summary. With neither provider configured,
+visitors can review the profile and open an addressed email draft to send themselves.
+Partial Resend configuration disables automatic delivery. Delivery errors preserve
+the entered details. The general coaching contact form keeps its existing settings.
 
 Run `npx playwright install chromium` once, then `npm test` for the desktop and
 phone inquiry checks. To use an installed Chromium browser instead, set

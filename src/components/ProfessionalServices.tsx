@@ -3,6 +3,9 @@ import { professionalServices } from "@/config/professional-services";
 import ServiceInquiry from "./ServiceInquiry";
 
 export default function ProfessionalServices() {
+  const { RESEND_API_KEY, RESEND_FROM_EMAIL, SERVICE_INQUIRY_TO, NEXT_PUBLIC_FORMSPREE_ENDPOINT } = process.env;
+  const resendSelected = Boolean(RESEND_API_KEY || RESEND_FROM_EMAIL || SERVICE_INQUIRY_TO);
+  const online = resendSelected ? Boolean(RESEND_API_KEY && RESEND_FROM_EMAIL && SERVICE_INQUIRY_TO) : Boolean(NEXT_PUBLIC_FORMSPREE_ENDPOINT);
   return (
     <section id="professional-services" aria-labelledby="professional-heading" className="scroll-mt-20 bg-ivory py-20 md:py-28">
       <div className="container-page">
@@ -20,7 +23,7 @@ export default function ProfessionalServices() {
                 <h3 className="font-display text-3xl font-medium">{service.title}</h3>
                 <p className={`mb-8 mt-3 max-w-lg flex-1 leading-relaxed ${consulting ? "text-ivory/85" : "text-forest/80"}`}>{service.description}</p>
                 <div className={`border-t pt-6 ${consulting ? "border-ivory/15" : "border-pine/20"}`}>
-                  <ServiceInquiry service={service} />
+                  <ServiceInquiry service={service} online={online} />
                 </div>
               </article>
             );
