@@ -2,6 +2,7 @@ import Nav from "@/components/Nav";
 import Hero from "@/components/Hero";
 import About from "@/components/About";
 import Services from "@/components/Services";
+import ProfessionalServices from "@/components/ProfessionalServices";
 import Packages from "@/components/Packages";
 import Team from "@/components/Team";
 import Booking from "@/components/Booking";
@@ -16,6 +17,7 @@ export default function Home() {
         <Hero />
         <About />
         <Services />
+        <ProfessionalServices />
         <Packages />
         <Team />
         <Booking />

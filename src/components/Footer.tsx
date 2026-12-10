@@ -4,6 +4,7 @@ import { disclaimer, site } from "@/config/site";
 const footerLinks = [
   { label: "About", href: "#about" },
   { label: "Coaching", href: "#services" },
+  { label: "Consulting & training", href: "#professional-services" },
   { label: "Packages", href: "#packages" },
   { label: "Team", href: "#team" },
   { label: "Book", href: "#book" },

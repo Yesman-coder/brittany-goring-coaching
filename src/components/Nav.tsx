@@ -7,6 +7,7 @@ import { site } from "@/config/site";
 const links = [
   { label: "About", href: "#about" },
   { label: "Coaching", href: "#services" },
+  { label: "Consulting & training", href: "#professional-services" },
   { label: "Packages", href: "#packages" },
   { label: "Team", href: "#team" },
 ];
@@ -47,7 +48,7 @@ export default function Nav() {
         </a>
 
         {/* Desktop links */}
-        <div className="hidden items-center gap-8 md:flex">
+        <div className="hidden items-center gap-7 lg:flex">
           {links.map((l) => (
             <a
               key={l.href}
@@ -65,7 +66,7 @@ export default function Nav() {
         {/* Mobile toggle */}
         <button
           type="button"
-          className="flex h-10 w-10 items-center justify-center rounded-full text-forest md:hidden"
+          className="flex h-11 w-11 items-center justify-center rounded-full text-forest lg:hidden"
           onClick={() => setOpen((v) => !v)}
           aria-expanded={open}
           aria-label={open ? "Close menu" : "Open menu"}
@@ -76,7 +77,7 @@ export default function Nav() {
 
       {/* Mobile menu */}
       {open && (
-        <div className="border-t border-forest/8 bg-ivory md:hidden">
+        <div className="border-t border-forest/8 bg-ivory lg:hidden">
           <div className="container-page flex flex-col gap-1 py-4">
             {links.map((l) => (
               <a

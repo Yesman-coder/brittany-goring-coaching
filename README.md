@@ -34,6 +34,7 @@ A single scrolling page with these sections:
 - **Coaching** — the five service areas: Career counseling, Peer support, Life coaching,
   Juvenile & adult coaching, and Healthy mental-health environments
 - **Packages** — a free consultation plus two paid tiers (prices are placeholders you set)
+- **Consulting & training** — Business Consulting and CPR Training each open a service-specific inquiry dialog.
 - **Team** — a photo gallery of Brittany and her team
 - **Book** — a free-consultation booking calendar (Calendly)
 - **Contact** — a message form plus phone/email/location
@@ -169,6 +170,36 @@ The contact form works two ways:
   with the message pre-filled to Brittany's address. No setup needed.
 
 ---
+
+### Professional service inquiries
+
+Edit the two services and their inquiry prompts in `src/config/professional-services.ts`.
+Both dialogs collect contact details, organization, timing and the visitor’s request.
+Consulting adds business stage. CPR adds estimated attendance and training location.
+The email subject identifies the service and prospect. Brittany can reply directly
+to the visitor using her email app.
+
+For direct delivery, set these server-side environment variables in the production
+host and redeploy. Use the same names in an ignored `.env.local` for local delivery.
+
+| Variable | Value |
+| --- | --- |
+| `RESEND_API_KEY` | A sending API key for the verified domain |
+| `RESEND_FROM_EMAIL` | Sender address on that domain |
+| `SERVICE_INQUIRY_TO` | Brittany’s confirmed destination inbox |
+
+The server validates the intake, formats a plain-text client summary, and uses the
+visitor’s address for Reply-To. With all three Resend settings empty, an existing
+Formspree endpoint can deliver the same summary. With neither provider configured,
+visitors can review the profile and open an addressed email draft to send themselves.
+Partial Resend configuration disables automatic delivery. Delivery errors preserve
+the entered details. The general coaching contact form keeps its existing settings.
+
+Run `npx playwright install chromium` once, then `npm test` for the desktop and
+phone inquiry checks. To use an installed Chromium browser instead, set
+`TEST_BROWSER_PATH` to its executable. Tests start a local server on port 3186
+and intercept submissions. A production delivery check requires receipt in the
+configured inbox.
 
 ## Push to GitHub
 
